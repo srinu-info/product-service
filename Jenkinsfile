@@ -45,6 +45,18 @@ pipeline{
                 }
             }
         }
+         stage('Sonar'){
+            environment{
+                scannerHome = tool 'sonar 8.1'
+            }
+            steps{
+                script{
+                   withSonarQubeEnv(installationName: 'sonar 8.1') {
+                sh "${scannerHome}/bin/sonar-scanner"
+            }
+                }
+            }
+        }
         stage('Docker build'){
             steps{
                 script{
