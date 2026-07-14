@@ -51,12 +51,12 @@ public class SecurityConfig {
                         .permitAll()
 
                         .requestMatchers(
-                                "/products/**",
-                                "/products")
+                                "/products/**","/api/products/**",
+                                "/products","/api/products")
                         .permitAll()
 
                         .requestMatchers(
-                                "/admin/**")
+                                "/admin/**","/api/admin/**")
                         .hasRole("ADMIN")
 
                         .anyRequest()
