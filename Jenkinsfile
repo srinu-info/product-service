@@ -18,16 +18,16 @@ pipeline{
     }
     //Build
     stages{
-        stage('Read pom'){
+        stage('Read pom.xml'){
             steps{
                 script{
-                    def pom= readMavenPom()
+                    def pom = readMavenPom()
                     appVersion= pom.version
                     echo "app version : ${appVersion}"
                 }
             }
         }
-        stage('Install dependencies'){
+        stage('Build Application'){
             steps{
                 script{
                     sh """
@@ -64,7 +64,7 @@ pipeline{
             }
             steps{
                 script{
-                    build job :'product-cd',
+                    build job :'product-service-cd',
                     parameters:[
                         string(name: 'appVersion', value: ${appVersion}),
                         string(name: 'deploy_to', value: 'dev')
