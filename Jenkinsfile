@@ -45,7 +45,7 @@ pipeline{
                 }
             }
         }
-         stage('Sonar'){
+         stage('Sonar scan'){
             environment{
                 scannerHome = tool 'sonar 8.1'
             }
@@ -54,6 +54,13 @@ pipeline{
                    withSonarQubeEnv(installationName: 'sonar 8.1') {
                 sh "${scannerHome}/bin/sonar-scanner"
             }
+                }
+            }
+        }
+        stage('Quality gates'){
+            steps{
+                timeout(time: 1, unit: "HOURS"){
+                    waitForQualityFate abortPipeline :true
                 }
             }
         }
